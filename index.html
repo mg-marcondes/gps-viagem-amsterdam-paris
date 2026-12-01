@@ -3,24 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F4F1EA" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#16120F" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: dark)">
 <meta name="robots" content="noindex, nofollow">
 <meta name="description" content="Manual de transporte da viagem Amsterdam ⇄ Paris, 02 a 08 de dezembro de 2026.">
 <title>GPS de Viagem — Amsterdam ⇄ Paris</title>
 
-<link rel="preload" as="image" href="img/hero.webp" type="image/webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/v2.css">
 </head>
 <body>
 
 <!-- ===================== BARRA SUPERIOR ===================== -->
 <header class="topbar">
-  <span class="brand mono">AMS ⇄ PAR</span>
-  <span class="sep"></span>
-  <span class="days mono">02—08 DEZ</span>
+  <span class="brand">Sua viagem</span>
+  <span class="days mono">02–08 dez</span>
   <button class="sos-btn" onclick="openSos()" aria-label="Abrir emergência">SOS</button>
 </header>
 
@@ -30,20 +28,15 @@
     <!-- ===================== AGORA ===================== -->
     <section id="view-agora" class="view">
       <div class="hero-photo">
-        <div class="cap">
-          <div class="k">Seu GPS de viagem</div>
-          <div class="t">AMSTERDAM <span class="arrow">→</span> PARIS</div>
+        <div class="hero-cap">
+          <span class="hero-k">Dezembro de 2026</span>
+          <span class="hero-t">Amsterdam<br>e Paris</span>
         </div>
       </div>
-
-      <div id="countdown"></div>
+      <div class="trip-card" id="tripCard"></div>
+      <div id="countdown" hidden></div>
       <div id="nextCard"></div>
 
-      <div class="triad">
-        <div><div class="n mono">1</div><div class="t">LINHA</div></div>
-        <div><div class="n mono">2</div><div class="t">DIREÇÃO</div></div>
-        <div><div class="n mono">3</div><div class="t">DESTINO</div></div>
-      </div>
 
       <div class="sec-head">
         <div class="kicker">Antes de sair</div>
@@ -142,10 +135,22 @@
 
       <div class="contract">
         <span class="ic">⚖️</span>
-        <p><b>Aqui são sugestões, não dado auditado.</b> Este guia não exibe horário nem preço de nada — use o botão <b>Site oficial</b> para confirmar antes de ir.</p>
+        <p><b>Aqui são sugestões, não dado auditado.</b> Gratuidades e horários do roteiro vêm de fontes de turismo — reserve e confirme sempre pelo botão <b>Reservar</b> ou <b>Site oficial</b>.</p>
       </div>
 
       <div class="city-switch" id="citySwitch"></div>
+
+      <div class="sec-head">
+        <div class="kicker">Grátis nos seus dias</div>
+        <h2>Roteiro e reservas</h2>
+        <p class="sub">Gratuidades que caem nas datas da viagem. <b>Grátis não é sem reserva</b> — use o botão Reservar e marque aqui quando garantir o horário.</p>
+      </div>
+      <div id="planBody"></div>
+
+      <div class="sec-head">
+        <div class="kicker">Mais ideias</div>
+        <h2>Lugares</h2>
+      </div>
       <div id="placesBody"></div>
 
       <div class="sec-head">
@@ -205,15 +210,16 @@
 
 <!-- ===================== NAVEGAÇÃO ===================== -->
 <nav id="bottomnav">
-  <button data-view="agora"  class="active" onclick="showView('agora')"><span class="ic">🎫</span>AGORA</button>
-  <button data-view="viagem" onclick="showView('viagem')"><span class="ic">🚉</span>VIAGEM</button>
-  <button data-view="frases" onclick="showView('frases')"><span class="ic">💬</span>FRASES</button>
-  <button data-view="gastos" onclick="showView('gastos')"><span class="ic">💶</span>GASTOS</button>
-  <button data-view="guia"   onclick="showView('guia')"><span class="ic">🧭</span>GUIA</button>
+  <button data-view="agora" class="active" onclick="showView('agora')"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><circle cx="12" cy="12" r="8.5"/></svg><span>Agora</span></button>
+  <button data-view="viagem" onclick="showView('viagem')"><svg viewBox="0 0 24 24"><path d="M7 3v18"/><circle cx="7" cy="6" r="2.2"/><circle cx="7" cy="18" r="2.2"/><path d="M11 6h9M11 18h9M11 12h6"/></svg><span>Viagem</span></button>
+  <button data-view="frases" onclick="showView('frases')"><svg viewBox="0 0 24 24"><path d="M4 5h16v10H9l-5 4z"/></svg><span>Frases</span></button>
+  <button data-view="gastos" onclick="showView('gastos')"><svg viewBox="0 0 24 24"><path d="M17 6.5A6.5 6.5 0 1 0 17 17.5"/><path d="M4 10.5h9M4 13.5h9"/></svg><span>Gastos</span></button>
+  <button data-view="guia" onclick="showView('guia')"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Guia</span></button>
 </nav>
 
 <script src="js/data.js"></script>
 <script src="js/content.js"></script>
 <script src="js/app.js"></script>
+<script src="js/v2.js"></script>
 </body>
 </html>

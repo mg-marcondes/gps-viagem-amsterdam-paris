@@ -113,10 +113,10 @@ function renderNextCard(){
         <div class="bp-when">${r.dateLabel ? esc(r.dateLabel) + " · " : ""}${esc(when)}</div>
       </div>
       <div class="perf"></div>
-      <div class="bp-cell"><div class="bp-lab">O que pegar</div><div class="bp-val">${paintNC(leg.oQuePegar)}</div></div>
-      <div class="bp-cell"><div class="bp-lab">Direção</div><div class="bp-val">${paintNC(leg.direcao)}</div></div>
-      <div class="bp-cell"><div class="bp-lab">Onde descer</div><div class="bp-val">${paintNC(leg.ondeDescer)}</div></div>
-      <div class="bp-cell"><div class="bp-lab">Tempo</div><div class="bp-val m">${esc(r.durationLabel)}</div></div>
+      <div class="bp-steps">
+        ${r.legs.length > 1 ? `<div class="bp-lab">Trecho 1 de ${r.legs.length} · ${esc(r.durationLabel)}</div>` : `<div class="bp-lab">${esc(r.durationLabel)}</div>`}
+        ${stepsHtml(leg)}
+      </div>
       <div class="bp-cell" style="padding-top:0;border-top:none;">
         <button class="btn primary" style="width:100%" onclick="openDetail(${r.id})">Ver rota completa</button>
       </div>
@@ -127,8 +127,8 @@ function renderAgoraAlerts(){
   const el = document.getElementById("agoraAlerts");
   el.innerHTML = `
     <div class="alert">
-      <div class="h">⚠ Hospedagem faltando</div>
-      <ul><li>Noite de <b>07/12 em Amsterdam</b>: não aparece nas reservas enviadas. O Volkshotel cobre apenas 02–04/12. Confirme esta cobertura antes de viajar.</li></ul>
+      <div class="h">⚠ Horários a confirmar</div>
+      <ul><li>Check-in e checkout do <b>apartamento em Paris</b> e da <b>2ª estadia no Volkshotel (07–08/12)</b> não estão no guia — confira nas reservas.</li></ul>
     </div>
     <div class="note">
       🌇 <b>Em dezembro escurece cedo por aqui.</b> O dia é curto nos dois países e anoitece bem antes do jantar — passeio ao ar livre rende muito mais na primeira metade do dia.
@@ -139,7 +139,7 @@ function renderFootNote(){
   document.getElementById("footNote").innerHTML =
     `Conteúdo baseado na auditoria feita com fontes oficiais (NS, GVB, Île-de-France Mobilités, Eurostar — reserva real). ` +
     `Itens marcados <span class="chip nc">${NC}</span> não foram verificados oficialmente — confirme no app correspondente antes de depender deles. ` +
-    `A aba Guia é editorial e não exibe horário nem preço. Nenhuma compra ou reserva foi feita neste processo.`;
+    `A aba Guia é editorial: gratuidades e horários de museus vêm de fontes de turismo — confirme no site oficial. Nenhuma compra ou reserva foi feita neste processo.`;
 }
 
 /* =========================================================
@@ -172,12 +172,13 @@ const CK_BY_ROUTE = {
   4:[
     "Bilhete RER B (€2,55) comprado e validado na catraca",
     "RER B sentido <b>sul</b> — Robinson / Saint-Rémy-lès-Chevreuse / Massy-Palaiseau",
-    "Descer em <b>Port-Royal</b>, não em Denfert-Rochereau",
-    "Plano definido para a brecha das 14:35 às 16:00 — o Eurostar chega antes do check-in"
+    "Descer na <b>2ª parada: Saint-Michel – Notre-Dame</b>, não em Châtelet",
+    "Horário de check-in da reserva nova conferido (caixa de chave na porta)"
   ],
   5:[
-    "Checkout do Airbnb feito (limite 11:00)",
+    "Chave devolvida como o anfitrião pediu",
     "Nada esquecido no alojamento",
+    "Saída de casa entre 07:30 e 07:40 — são ~13–18 min a pé até Saint-Michel",
     "Bilhete RER B comprado e validado",
     "RER B sentido <b>norte</b> — Mitry-Claye / CDG, oposto da ida"
   ],
@@ -186,8 +187,14 @@ const CK_BY_ROUTE = {
     "QR code do Eurostar acessível",
     "Na estação entre 07:54 e 08:09"
   ],
+  8:[
+    "Bilhete GVB ou OVpay resolvido",
+    "Metrô sentido <b>Gaasperplas</b> ou <b>Gein</b> — o mesmo do dia 02",
+    "Horário de check-in do Volkshotel conferido na reserva"
+  ],
   7:[
-    "Hospedagem da noite de 07/12 resolvida",
+    "Checkout do Volkshotel feito (ou mala guardada na recepção)",
+    "Metrô sentido <b>Centraal Station</b>",
     "Bilhete NS resolvido",
     "Painel confirma que o trem <b>para em Schiphol Airport</b>",
     "Mala pronta para o voo das 20:35"
@@ -307,7 +314,6 @@ function renderTimeline(){
             <span class="ti"><span class="acc"></span><span>${esc(r.title)}</span></span>
             <span class="sub">${esc(r.code)} · ${r.modeIcon} ${esc(r.durationLabel)}</span>
             ${confirmed ? `<span><span class="chip ok">✓ ${esc(confirmed.tag)}</span></span>` : ""}
-            ${published ? "" : `<span><span class="chip nc">Sem horário fixo</span></span>`}
           </span>
         </button>`;
     } else {
@@ -317,7 +323,7 @@ function renderTimeline(){
       const sub = isOut ? s.checkoutLabel : s.checkinLabel;
 
       html += `<div class="row stay${past}">
-          <span class="tm mono">${hhmm(ev.iso)}</span>
+          <span class="tm mono${s.timeUnconfirmed ? " est" : ""}">${s.timeUnconfirmed ? "—" : hhmm(ev.iso)}</span>
           <span class="bd">
             <span class="ti"><span class="acc"></span><span>${esc(label)}</span></span>
             <span class="sub">${esc(sub)}</span>
@@ -341,28 +347,42 @@ function renderTimeline(){
 /* =========================================================
    DETALHE DE ROTA
    ========================================================= */
+/* Valores que não ajudam quem está na estação — some da tela. */
+function isEmptyField(v){
+  return !v || /^Não se aplica/.test(v) || /^Ver Trecho/.test(v);
+}
+
+/* Os 3 passos da regra do app: linha → direção → onde descer. */
+function stepsHtml(leg){
+  const walk = leg.oQuePegar === "Caminhada";
+  const steps = walk
+    ? [["Caminhe", leg.caminhada], ["Rumo", leg.direcao], ["Chegue em", leg.destino]]
+    : [["Pegue", leg.oQuePegar], ["Sentido", leg.direcao], ["Desça em", leg.ondeDescer]];
+  return `<ol class="steps">${steps.map(([k,v],i) => `
+      <li><span class="sn mono">${i + 1}</span>
+        <div><div class="sl mono">${k}</div><div class="sv">${paintNC(v)}</div></div></li>`).join("")}
+    </ol>`;
+}
+
 function legHtml(leg){
-  const rows = [
-    ["Onde estou", leg.ondeEstou],
-    ["O que pegar", leg.oQuePegar],
-    ["Direção", leg.direcao],
-    ["Paradas", Array.isArray(leg.paradas) ? leg.paradas.join(" → ") : leg.paradas],
-    ["Onde descer", leg.ondeDescer],
+  const walk = leg.oQuePegar === "Caminhada";
+  const paradas = Array.isArray(leg.paradas) ? leg.paradas.join(" → ") : leg.paradas;
+  const more = [
+    ["Você está em", leg.ondeEstou],
+    walk ? null : ["Passa por", paradas],
     ["Saída", leg.saida],
-    ["Caminhada", leg.caminhada],
-    ["Destino", leg.destino]
-  ];
+    walk ? null : ["Depois", leg.caminhada],
+    ["Tempo", leg.duracao],
+    ["Bilhete", leg.ticket],
+    ["Mala", leg.mala]
+  ].filter(x => x && !isEmptyField(x[1]));
 
   return `<div class="leg" style="--accent:${accentOf(leg.accent)}">
       ${leg.label ? `<div class="leg-title">${esc(leg.label)}</div>` : ""}
-      ${rows.map(([k,v]) => `
-        <div class="bp-cell">
-          <div class="bp-lab">${k}</div>
-          <div class="bp-val">${paintNC(v)}</div>
-        </div>`).join("")}
-      <div class="inforow"><span class="k">Tempo</span><span class="v">${paintNC(leg.duracao)}</span></div>
-      <div class="inforow"><span class="k">Bilhete</span><span class="v">${paintNC(leg.ticket)}</span></div>
-      <div class="inforow"><span class="k">Mala 23 kg</span><span class="v">${paintNC(leg.mala)}</span></div>
+      ${stepsHtml(leg)}
+      <div class="leg-more">${more.map(([k,v]) => `
+        <div class="inforow"><span class="k">${k}</span><span class="v">${paintNC(v)}</span></div>`).join("")}
+      </div>
     </div>`;
 }
 
@@ -373,8 +393,7 @@ function routeDetailHtml(r){
       <div class="m"><span>${r.modeIcon} ${esc(r.durationLabel)}</span><span>${r.legs.length} ${r.legs.length > 1 ? "trechos" : "trecho"}</span></div>
     </div>`;
 
-  html += r.legs.map(legHtml).join("");
-
+  /* Primeiro o que tem hora marcada, depois o caminho, depois o resto. */
   if(r.confirmedTime){
     html += `<div class="confirmed">
         <span class="chip ok">✓ ${esc(r.confirmedTime.tag)}</span>
@@ -384,8 +403,8 @@ function routeDetailHtml(r){
   }
   if(r.checkinNote) html += `<div class="note">${r.checkinNote}</div>`;
   if(r.recNote)     html += `<div class="note">${r.recNote}</div>`;
-  if(r.stayNotes)   html += r.stayNotes.map(n => `<div class="note ok">${n}</div>`).join("");
-  if(r.hostNote)    html += `<div class="note">${r.hostNote}</div>`;
+
+  html += r.legs.map(legHtml).join("");
 
   if(r.naoConfunda && r.naoConfunda.length){
     html += `<div class="alert">
@@ -393,6 +412,9 @@ function routeDetailHtml(r){
         <ul>${r.naoConfunda.map(t => `<li>${t}</li>`).join("")}</ul>
       </div>`;
   }
+
+  if(r.stayNotes) html += r.stayNotes.map(n => `<div class="note ok">${n}</div>`).join("");
+  if(r.hostNote)  html += `<details class="fold"><summary>Instruções do anfitrião</summary><div class="note">${r.hostNote}</div></details>`;
 
   html += `<a class="maps-btn" href="${mapsLink(r.mapsQuery)}" target="_blank" rel="noopener">📍 Abrir no Maps — ${esc(r.mapsQuery)}</a>`;
   return html;
@@ -643,7 +665,7 @@ let currentCity = "ams";
 
 const STAY_ORIGIN = {
   ams: "Volkshotel, Wibautstraat 150, Amsterdam",
-  par: "12 Avenue de l'Observatoire, 75006 Paris"
+  par: "5 Cité du Cardinal Lemoine, 75005 Paris"
 };
 
 function directionsLink(origin, destination){
@@ -662,7 +684,64 @@ function renderCitySwitch(){
 function setCity(c){
   currentCity = c;
   renderCitySwitch();
+  renderPlan();
   renderPlaces();
+}
+
+/* Roteiro grátis: o "reservado" fica só neste celular (localStorage). */
+const PLAN_KEY = "gps-viagem-reservas-v1";
+
+function loadPlanState(){
+  try { return JSON.parse(localStorage.getItem(PLAN_KEY) || "{}"); }
+  catch(e){ return {}; }
+}
+function togglePlan(id){
+  const st = loadPlanState();
+  st[id] = !st[id];
+  try { localStorage.setItem(PLAN_KEY, JSON.stringify(st)); } catch(e){}
+  renderPlan();
+}
+
+const PLAN_TAG = {
+  free:   { label: "Grátis",       cls: "free" },
+  paid:   { label: "Pago",         cls: "paid" },
+  booked: { label: "Já reservado", cls: "booked" },
+};
+
+function renderPlan(){
+  const acc = accentOf(currentCity);
+  const origin = STAY_ORIGIN[currentCity];
+  const st = loadPlanState();
+  const days = FREE_PLAN.filter(d => d.city === currentCity);
+
+  document.getElementById("planBody").innerHTML = days.map(d => `
+    <div class="plan-day">
+      <h3><span class="d mono">${esc(d.day)}</span> ${esc(d.title)}</h3>
+      ${d.items.map(it => {
+        const tag = PLAN_TAG[it.tag];
+        const done = !!st[it.id];
+        const dest = it.name + (currentCity === "ams" ? ", Amsterdam" : ", Paris");
+        const canMark = it.tag !== "booked" && !it.bookLabel;
+        const isBook = it.book && !it.bookLabel;
+        return `<div class="plan-item${done ? " done" : ""}" style="--accent:${acc}">
+            <div class="plan-when mono">${esc(it.when)}</div>
+            <div class="plan-main">
+              <div class="plan-head">
+                <h4>${esc(it.name)}</h4>
+                <span class="plan-tag ${tag.cls}">${done ? "✓ Reservado" : tag.label}</span>
+              </div>
+              <p class="what">${esc(it.cond)}</p>
+              <div class="plan-actions">
+                ${it.book ? `<a class="${isBook ? "act primary" : "act"}" href="${it.book}" target="_blank" rel="noopener">${isBook ? "Reservar ↗" : "Site oficial ↗"}</a>` : ""}
+                ${it.info ? `<a class="act" href="${it.info}" target="_blank" rel="noopener">Horários ↗</a>` : ""}
+                <a class="act" href="${directionsLink(origin, dest)}" target="_blank" rel="noopener">Mapa</a>
+                ${canMark ? `<button class="act mark${done ? " on" : ""}" onclick="togglePlan('${it.id}')" aria-pressed="${done}">${done ? "Desmarcar" : "Já reservei"}</button>` : ""}
+              </div>
+              ${it.pending ? `<p class="plan-pend">Link não testado automaticamente — o site bloqueia robôs.</p>` : ""}
+            </div>
+          </div>`;
+      }).join("")}
+    </div>`).join("");
 }
 
 function renderPlaces(){
@@ -670,27 +749,26 @@ function renderPlaces(){
   const origin = STAY_ORIGIN[currentCity];
   const groups = PLACES.filter(g => g.city === currentCity);
 
-  document.getElementById("placesBody").innerHTML = groups.map(g => `
-    <div class="place-group">
-      <h3>${esc(g.group)}</h3>
+  /* Grupos fechados por padrão: a lista é consulta, não leitura. */
+  document.getElementById("placesBody").innerHTML = groups.map((g, gi) => `
+    <details class="place-fold" style="--accent:${acc}"${gi === 0 ? " open" : ""}>
+      <summary><span>${esc(g.group)}</span><span class="n mono">${g.items.length}</span></summary>
       ${g.items.map(p => {
         const dest = p.name + (currentCity === "ams" ? ", Amsterdam" : ", Paris");
-        return `<div class="place" style="--accent:${acc}">
-            <h4>${esc(p.name)}</h4>
-            <div class="area mono">${esc(p.area)}</div>
-            <p class="what">${esc(p.what)}</p>
-            ${p.note ? `<p class="pnote">${esc(p.note)}</p>` : ""}
-            ${p.warn ? `<p class="pwarn">⚠ ${esc(p.warn)}</p>` : ""}
-            ${p.pending ? `<p class="pnote"><span class="chip nc">Link não verificado</span> O domínio existe, mas não consegui testá-lo automaticamente.</p>` : ""}
-            <div class="place-btns">
-              ${p.official
-                ? `<a href="${p.official}" target="_blank" rel="noopener">🔗 Site oficial</a>`
-                : `<a class="disabled" aria-disabled="true">Sem site oficial</a>`}
-              <a href="${directionsLink(origin, dest)}" target="_blank" rel="noopener">📍 Como chegar daqui</a>
+        return `<div class="pl">
+            <div class="pl-txt">
+              <h4>${esc(p.name)} <span class="area mono">${esc(p.area)}</span></h4>
+              <p class="what">${esc(p.what)}</p>
+              ${p.note ? `<p class="pnote">${esc(p.note)}</p>` : ""}
+              ${p.warn ? `<p class="pwarn">⚠ ${esc(p.warn)}</p>` : ""}
+            </div>
+            <div class="pl-links">
+              ${p.official ? `<a class="act" href="${p.official}" target="_blank" rel="noopener">Site ↗</a>` : ""}
+              <a class="act" href="${directionsLink(origin, dest)}" target="_blank" rel="noopener">Mapa</a>
             </div>
           </div>`;
       }).join("")}
-    </div>`).join("");
+    </details>`).join("");
 }
 
 function renderTips(){
@@ -711,13 +789,14 @@ function renderConfuse(){
     </div>
     <div class="confuse" style="--accent:var(--par)">
       <h4>🇫🇷 Paris</h4>
-      <div class="l"><b>Gare du Nord → Port-Royal</b> — estação certa para o alojamento.</div>
-      <div class="l no">✗ Não desça em Denfert-Rochereau para ir para casa.</div>
+      <div class="l"><b>Gare du Nord → Saint-Michel – Notre-Dame</b> (RER B, 2ª parada) — estação certa para o alojamento.</div>
+      <div class="l">Mais perto de casa, de metrô: <b>Cardinal Lemoine</b> (linha 10) e <b>Jussieu</b> (linha 7).</div>
+      <div class="l no">✗ Não desça em Châtelet – Les Halles para ir para casa.</div>
     </div>
     <div class="confuse" style="--accent:var(--par)">
       <h4>🚈 RER B</h4>
       <div class="l">Para <b>Gare du Nord</b>: sentido norte — Mitry-Claye / Aéroport Charles de Gaulle.</div>
-      <div class="l">Para <b>Port-Royal</b>: sentido sul — Robinson / Saint-Rémy-lès-Chevreuse / Massy-Palaiseau.</div>
+      <div class="l">Para <b>Saint-Michel – Notre-Dame</b>: sentido sul — Robinson / Saint-Rémy-lès-Chevreuse / Massy-Palaiseau.</div>
     </div>`;
 }
 
@@ -841,6 +920,7 @@ function boot(){
   renderGastos();
 
   renderCitySwitch();
+  renderPlan();
   renderPlaces();
   renderTips();
   renderConfuse();

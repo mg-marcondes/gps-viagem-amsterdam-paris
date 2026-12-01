@@ -97,7 +97,7 @@ const PHRASES = {
         title: "Metrô e RER",
         items: [
           { pt: "Um bilhete, por favor", xx: "Un ticket, s'il vous plaît", say: "ãn tiquê, si vu plé" },
-          { pt: "Este trem vai para Port-Royal?", xx: "Ce train va à Port-Royal ?", say: "sê trãn va a por-ruaiál" },
+          { pt: "Este trem vai para Saint-Michel?", xx: "Ce train va à Saint-Michel ?", say: "sê trãn va a sãn-mi-xél" },
           { pt: "Qual direção?", xx: "Quelle direction ?", say: "kél direksión" },
           { pt: "Onde fica a saída?", xx: "Où est la sortie ?", say: "u é la sortí" },
           { pt: "Preciso trocar de trem?", xx: "Je dois changer ?", say: "jê duá chanjê" },
@@ -215,15 +215,20 @@ const PLACES = [
   // ---------------- Paris ----------------
   {
     city: "par",
-    group: "A pé do alojamento",
+    group: "A pé do alojamento — Quartier Latin",
     items: [
-      { name: "Jardin du Luxembourg", area: "6ᵉ — colado em você", what: "O jardim do Senado, logo ali.", official: "https://www.senat.fr/visite/jardin/" },
+      { name: "Notre-Dame e Île de la Cité", area: "4ᵉ — ~10 min a pé", what: "A catedral reaberta e a ilha onde Paris começou.", official: "https://www.notredamedeparis.fr/en/", pending: true },
+      { name: "Jardin des Plantes", area: "5ᵉ — ~10 min a pé", what: "Jardim botânico. Os jardins são gratuitos; estufas e galerias são pagas.", official: "https://www.jardindesplantesdeparis.fr/" },
+      { name: "Arènes de Lutèce", area: "5ᵉ — ~5 min a pé", what: "Ruínas de uma arena romana escondida entre prédios.", official: null, note: "Espaço público, sem site de visitação." },
+      { name: "Rue Mouffetard", area: "5ᵉ — ~10 min a pé", what: "Rua de feira, padarias e queijarias, ótima de manhã.", official: null, note: "Rua pública, sem site de visitação." },
+      { name: "Institut du monde arabe", area: "5ᵉ — ~5 min a pé", what: "Fachada famosa e terraço com vista para o Sena.", official: "https://www.imarabe.org/en" },
+      { name: "Jardin du Luxembourg", area: "6ᵉ — ~15 min a pé", what: "O jardim do Senado.", official: "https://www.senat.fr/visite/jardin/" },
       {
         name: "Catacombes de Paris",
         area: "Denfert-Rochereau",
         what: "Os ossários sob a cidade.",
         official: "https://www.catacombes.paris.fr/en",
-        note: "Fica em Denfert-Rochereau — a estação em que a Rota 04 manda NÃO descer. Errada para chegar em casa, certa para vir aqui.",
+        note: "Ingresso pago e com horário — reserve antes. RER B sentido sul a partir de Saint-Michel.",
       },
     ],
   },
@@ -245,6 +250,64 @@ const PLACES = [
       { name: "Sacré-Cœur e Montmartre", area: "18ᵉ", what: "A basílica branca e o bairro em ladeira.", official: "https://www.sacre-coeur-montmartre.com/english/" },
       { name: "Tour Eiffel", area: "7ᵉ", what: "A torre.", official: "https://www.toureiffel.paris/en", pending: true },
       { name: "Notre-Dame de Paris", area: "Île de la Cité", what: "A catedral, reaberta após o incêndio.", official: "https://www.notredamedeparis.fr/en/", pending: true },
+    ],
+  },
+];
+
+/* ---------------------------------------------------------
+   ROTEIRO GRÁTIS E RESERVAS
+   Gratuidades nos dias da viagem, levantadas em 01/12/2026 em fontes de
+   turismo (não oficiais) — por isso cada item manda reservar e confirmar
+   no site oficial. `book` = onde reservar; `pending` = domínio real que
+   bloqueia verificação automática (403).
+   --------------------------------------------------------- */
+
+const FREE_PLAN = [
+  {
+    city: "par", day: "Sex 04/12", title: "Chegada + Louvre à noite",
+    items: [
+      { id: "louvre", when: "18:00–21:00", name: "Louvre", tag: "free", cond: "Grátis na 1ª sexta do mês, só no horário noturno. Reserva obrigatória — os horários esgotam rápido.", book: "https://ticket.louvre.fr/", pending: true, info: "https://www.louvre.fr/en/visit/hours-admission" },
+    ],
+  },
+  {
+    city: "par", day: "Sáb 05/12", title: "Île de la Cité, Orsay e barco",
+    items: [
+      { id: "notredame", when: "Manhã", name: "Notre-Dame de Paris", tag: "free", cond: "Entrada gratuita. A reserva de horário (também grátis) evita a fila.", book: "https://www.notredamedeparis.fr/en/", pending: true },
+      { id: "saintechapelle", when: "Manhã", name: "Sainte-Chapelle", tag: "paid", cond: "Paga. Reserve horário — fica ao lado de Notre-Dame.", book: "https://www.sainte-chapelle.fr/en" },
+      { id: "orsay", when: "Tarde", name: "Musée d'Orsay", tag: "free", cond: "Grátis no fim de semana de 40 anos do museu (05 e 06/12), com reserva obrigatória. Gratuidade vista em fonte não oficial — confirme na bilheteria.", book: "https://billetterie.musee-orsay.fr/", pending: true },
+      { id: "barco", when: "21:30", name: "Passeio de barco no Sena", tag: "booked", cond: "Já reservado. Confira no bilhete o ponto de embarque e chegue 15–20 min antes." },
+    ],
+  },
+  {
+    city: "par", day: "Dom 06/12", title: "1º domingo do mês",
+    items: [
+      { id: "orangerie", when: "Manhã", name: "Musée de l'Orangerie", tag: "free", cond: "Grátis no 1º domingo, com reserva. As Ninfeias de Monet; visita curta.", book: "https://billetterie.musee-orangerie.fr/" },
+      { id: "rodin", when: "Tarde (opção A)", name: "Musée Rodin", tag: "free", cond: "Grátis no 1º domingo de outubro a março. Reserve no site.", book: "https://www.musee-rodin.fr/en" },
+      { id: "picasso", when: "Tarde (opção B)", name: "Musée Picasso", tag: "free", cond: "Grátis no 1º domingo, com reserva. Fica no Marais, perto da Place des Vosges.", book: "https://billetterie.museepicassoparis.fr/" },
+      { id: "orsay2", when: "Alternativa", name: "Musée d'Orsay (de novo)", tag: "free", cond: "Se não conseguir horário no sábado, o domingo também é grátis com reserva.", book: "https://billetterie.musee-orsay.fr/", pending: true },
+      { id: "champs", when: "Fim de tarde", name: "Luzes de Natal da Champs-Élysées", tag: "free", cond: "Grátis, sem reserva. Caminhada até o Arco do Triunfo (subir é pago)." },
+    ],
+  },
+  {
+    city: "par", day: "Qualquer dia", title: "Sempre grátis, sem depender de data",
+    items: [
+      { id: "petitpalais", when: "Livre", name: "Petit Palais", tag: "free", cond: "Coleção permanente gratuita. Exposições temporárias podem ser pagas.", book: "https://www.petitpalais.paris.fr/en", pending: true, bookLabel: "Site oficial" },
+      { id: "mam", when: "Livre", name: "Musée d'Art Moderne de Paris", tag: "free", cond: "Coleção permanente gratuita.", book: "https://www.mam.paris.fr/en", pending: true, bookLabel: "Site oficial" },
+      { id: "sacrecoeur", when: "Livre", name: "Sacré-Cœur", tag: "free", cond: "Basílica gratuita; a cúpula é paga.", book: "https://www.sacre-coeur-montmartre.com/english/", bookLabel: "Site oficial" },
+    ],
+  },
+  {
+    city: "ams", day: "Qua 02/12 · noite", title: "Primeira noite",
+    items: [
+      { id: "light", when: "Noite", name: "Amsterdam Light Festival", tag: "free", cond: "Grátis a pé, sem ingresso. Os barcos oficiais são pagos.", book: "https://amsterdamlightfestival.com/en", bookLabel: "Site oficial" },
+    ],
+  },
+  {
+    city: "ams", day: "Qui 03/12", title: "Cidade a pé e o IJ",
+    items: [
+      { id: "begijnhof", when: "Manhã", name: "Begijnhof", tag: "free", cond: "Pátio histórico escondido no centro. Grátis, silêncio pedido.", book: "https://www.begijnhofamsterdam.nl/", bookLabel: "Site oficial" },
+      { id: "rijksgardens", when: "Manhã", name: "Jardins do Rijksmuseum", tag: "free", cond: "Os jardins são grátis; o museu é pago.", book: "https://www.rijksmuseum.nl/en", bookLabel: "Site oficial" },
+      { id: "ferry", when: "Pôr do sol", name: "Balsa grátis + NDSM", tag: "free", cond: "Balsa gratuita atrás da Centraal até Noord; o NDSM é um antigo estaleiro cheio de arte urbana." , book: "https://www.ndsm.nl/en", bookLabel: "Site oficial" },
     ],
   },
 ];
@@ -325,7 +388,7 @@ const EMERGENCY = {
       title: "Onde eu estou hospedado",
       items: [
         { k: "Amsterdam", v: "Volkshotel — Wibautstraat 150" },
-        { k: "Paris", v: "12 Avenue de l'Observatoire, 75006" },
+        { k: "Paris", v: "5 Cité du Cardinal Lemoine, 75005 (térreo / RDC)" },
       ],
       note: "Mostre esta tela ao taxista se precisar voltar e não conseguir explicar.",
     },

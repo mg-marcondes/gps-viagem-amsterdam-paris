@@ -10,14 +10,22 @@
  *
  *   node scripts/verify-data.mjs [commit-base]
  *
- * O commit-base padrão é o primeiro commit do repositório, que contém o
- * index.html monolítico original.
+ * Referência:
+ *   - se existir scripts/audit-baseline.json, compara com ele (re-auditoria
+ *     registrada, com data e motivo);
+ *   - senão, compara com o index.html do primeiro commit (auditoria original).
+ *
+ * Re-auditar (só depois de conferir as rotas em fontes oficiais):
+ *   node scripts/verify-data.mjs --rebaseline "motivo da re-auditoria"
  */
 
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync } from "node:fs";
 
-const BASE = process.argv[2] || firstCommit();
+const BASELINE_FILE = "scripts/audit-baseline.json";
+const args = process.argv.slice(2);
+const rebaseIdx = args.indexOf("--rebaseline");
+const BASE = (rebaseIdx === -1 && args[0]) || firstCommit();
 
 function firstCommit() {
   return execFileSync("git", ["rev-list", "--max-parents=0", "HEAD"], {
@@ -89,20 +97,45 @@ function short(v) {
 
 // ---------------------------------------------------------------- execução
 
-let original, atual;
-
-try {
-  original = evalDataBlock(gitShow("index.html"), `index.html @ ${BASE.slice(0, 8)}`);
-} catch (err) {
-  console.error(`\n✗ Não foi possível ler o original do git (${BASE}).`);
-  console.error(`  ${err.message}\n`);
-  process.exit(2);
-}
+let original, atual, baseLabel;
 
 try {
   atual = evalDataBlock(readFileSync("js/data.js", "utf8"), "js/data.js");
 } catch (err) {
   console.error(`\n✗ Não foi possível ler js/data.js.`);
+  console.error(`  ${err.message}\n`);
+  process.exit(2);
+}
+
+if (rebaseIdx !== -1) {
+  const motivo = args[rebaseIdx + 1];
+  if (!motivo) {
+    console.error(`\n✗ Informe o motivo: --rebaseline "motivo da re-auditoria"\n`);
+    process.exit(2);
+  }
+  const snap = {
+    auditadoEm: new Date().toISOString(),
+    motivo,
+    NC: atual.NC,
+    HOST_NOTE: atual.HOST_NOTE,
+    ROUTES: atual.ROUTES,
+  };
+  writeFileSync(BASELINE_FILE, JSON.stringify(snap, null, 2) + "\n");
+  console.log(`\n✓ Nova referência de auditoria gravada em ${BASELINE_FILE}.`);
+  console.log(`  motivo: ${motivo}\n`);
+  process.exit(0);
+}
+
+try {
+  if (existsSync(BASELINE_FILE)) {
+    original = JSON.parse(readFileSync(BASELINE_FILE, "utf8"));
+    baseLabel = `${BASELINE_FILE} (${original.auditadoEm.slice(0, 10)} — ${original.motivo})`;
+  } else {
+    original = evalDataBlock(gitShow("index.html"), `index.html @ ${BASE.slice(0, 8)}`);
+    baseLabel = `git ${BASE.slice(0, 8)}`;
+  }
+} catch (err) {
+  console.error(`\n✗ Não foi possível ler a referência da auditoria.`);
   console.error(`  ${err.message}\n`);
   process.exit(2);
 }
@@ -118,7 +151,7 @@ const nTrechos = atual.ROUTES.reduce((s, r) => s + r.legs.length, 0);
 
 if (problemas.length === 0) {
   console.log(`\n✓ Dados auditados intactos.`);
-  console.log(`  base git ....... ${BASE.slice(0, 8)}`);
+  console.log(`  referência ..... ${baseLabel}`);
   console.log(`  rotas .......... ${nRotas}`);
   console.log(`  trechos ........ ${nTrechos}`);
   console.log(`  NC / HOST_NOTE . idênticos\n`);
