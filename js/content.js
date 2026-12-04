@@ -219,6 +219,7 @@ const PLACES = [
     items: [
       { name: "Notre-Dame e Île de la Cité", area: "4ᵉ — ~10 min a pé", what: "A catedral reaberta e a ilha onde Paris começou.", official: "https://www.notredamedeparis.fr/en/", pending: true },
       { name: "Jardin des Plantes", area: "5ᵉ — ~10 min a pé", what: "Jardim botânico. Os jardins são gratuitos; estufas e galerias são pagas.", official: "https://www.jardindesplantesdeparis.fr/" },
+      { name: "Panthéon", area: "5ᵉ — ~5 min a pé", what: "O mausoléu dos grandes nomes da França, com a cúpula e o Pêndulo de Foucault. Grátis no 1º domingo do mês (dom 06/12). A Rue Soufflot, com a Torre Eiffel ao fundo, é foto clássica.", official: "https://www.paris-pantheon.fr/en/" },
       { name: "Arènes de Lutèce", area: "5ᵉ — ~5 min a pé", what: "Ruínas de uma arena romana escondida entre prédios.", official: null, note: "Espaço público, sem site de visitação." },
       { name: "Rue Mouffetard", area: "5ᵉ — ~10 min a pé", what: "Rua de feira, padarias e queijarias, ótima de manhã.", official: null, note: "Rua pública, sem site de visitação." },
       { name: "Institut du monde arabe", area: "5ᵉ — ~5 min a pé", what: "Fachada famosa e terraço com vista para o Sena.", official: "https://www.imarabe.org/en" },
@@ -252,6 +253,45 @@ const PLACES = [
       { name: "Notre-Dame de Paris", area: "Île de la Cité", what: "A catedral, reaberta após o incêndio.", official: "https://www.notredamedeparis.fr/en/", pending: true },
     ],
   },
+  {
+    city: "par",
+    group: "📸 Torre Eiffel de vários ângulos",
+    items: [
+      { name: "Trocadéro (Esplanade du Trocadéro)", area: "16ᵉ — Metrô 6/9 Trocadéro", what: "A vista mais famosa, de frente e de cima. Vazio cedo de manhã; à noite, a torre pisca nos primeiros 5 min de cada hora cheia depois que escurece.", official: null, note: "Espaço público." },
+      { name: "Pont de Bir-Hakeim", area: "15ᵉ/16ᵉ — Metrô 6 Bir-Hakeim", what: "Ponte de dois andares com colunas de ferro. Foto de casal clássica, com a torre de lado.", official: null, note: "Espaço público." },
+      { name: "Rue de l'Université", area: "7ᵉ — perto da Av. Rapp", what: "Rua estreita de prédios parisienses com a torre enorme no fim. Ângulo de cartão-postal.", official: null, note: "Rua pública: cuidado com os carros." },
+      { name: "Avenue de Camoëns", area: "16ᵉ — ao lado do Trocadéro", what: "Escadaria e um mirante tranquilo, com menos gente que o Trocadéro.", official: null, note: "Espaço público." },
+      { name: "Champ de Mars", area: "7ᵉ — RER C Champ de Mars", what: "O gramado aos pés da torre. Foto de baixo para cima.", official: null, note: "Espaço público." },
+      { name: "Pont Alexandre III", area: "8ᵉ — Metrô Invalides", what: "A ponte mais bonita de Paris, com a torre ao fundo. Ótima ao pôr do sol.", official: null, note: "Espaço público." },
+      { name: "Rooftop das Galeries Lafayette", area: "9ᵉ — Haussmann", what: "Terraço grátis com a torre e a Ópera. No Natal tem pista de patinação no telhado.", official: "https://haussmann.galerieslafayette.com/en/the-terrace-at-galeries-lafayette" },
+      { name: "Arc de Triomphe (topo)", area: "8ᵉ — Étoile", what: "Vista de cima para a Champs-Élysées iluminada e para a torre. Subir é pago.", official: "https://www.paris-arc-de-triomphe.fr/en/" },
+      { name: "Tour Montparnasse — 56ᵉ", area: "15ᵉ — Metrô Montparnasse", what: "O mirante mais alto, com a torre inteira na foto.", official: "https://www.tourmontparnasse56.com/en/", pending: true },
+    ],
+  },
+  {
+    city: "par",
+    group: "📸 Fotos a dois (fora a torre)",
+    items: [
+      { name: "Pirâmide do Louvre à noite", area: "1ᵉʳ — Metrô 7 Palais Royal", what: "Iluminada, com reflexo na água. Depois das 21h fica bem mais vazia.", official: null, note: "Pátio público." },
+      { name: "Place Dauphine e Pont Neuf", area: "Île de la Cité", what: "Pracinha escondida e a ponte mais antiga de Paris.", official: null, note: "Espaço público." },
+      { name: "Shakespeare and Company", area: "5ᵉ — em frente a Notre-Dame", what: "A livraria famosa, com fachada verde.", official: "https://shakespeareandcompany.com/" },
+      { name: "Galerie Vivienne", area: "2ᵉ — perto do Palais Royal", what: "Galeria coberta do séc. XIX, com piso de mosaico.", official: null, note: "Passagem pública." },
+      { name: "Colunas de Buren (Palais Royal)", area: "1ᵉʳ", what: "Colunas listradas em preto e branco, ótimas para foto de casal.", official: null, note: "Pátio público." },
+      { name: "Montmartre — Rue de l'Abreuvoir e Le Consulat", area: "18ᵉ", what: "Ruas de ladeira e o café de esquina mais fotografado de Paris.", official: null, note: "Ruas públicas." },
+    ],
+  },
+  {
+    city: "par",
+    group: "🛍️ Compras",
+    items: [
+      { name: "Galeries Lafayette Haussmann", area: "9ᵉ", what: "A loja de departamento mais famosa, com cúpula de vitral e vitrines de Natal.", official: "https://haussmann.galerieslafayette.com/en/" },
+      { name: "Printemps Haussmann", area: "9ᵉ — ao lado das Galeries", what: "Outra grande loja de departamento, também com terraço e vitrines de Natal.", official: "https://www.printemps.com/fr/fr/printemps-paris-haussmann" },
+      { name: "Le Bon Marché", area: "7ᵉ — Rive Gauche", what: "A loja de departamento mais chique, e a mais perto do alojamento. A Grande Épicerie fica ao lado.", official: "https://www.lebonmarche.com/en/" },
+      { name: "Le Marais", area: "3ᵉ/4ᵉ", what: "O melhor bairro para roupa: marcas francesas, lojas conceito e brechós. Muitas lojas abrem no domingo.", official: null, note: "Bairro: ande pela Rue des Francs-Bourgeois e arredores." },
+      { name: "Westfield Forum des Halles", area: "1ᵉʳ — RER B Châtelet", what: "Shopping grande e subterrâneo, com marcas como Zara, Nike e Uniqlo. Fica no RER B, a 1 parada de Saint-Michel.", official: "https://www.westfield.com/en/france/forumdeshalles" },
+      { name: "Rue de Rivoli", area: "1ᵉʳ/4ᵉ", what: "A rua das lojas de rede, do Louvre até o Marais.", official: null, note: "Rua pública." },
+    ],
+  },
 ];
 
 /* ---------------------------------------------------------
@@ -281,6 +321,7 @@ const FREE_PLAN = [
   {
     city: "par", day: "Dom 06/12", title: "1º domingo do mês",
     items: [
+      { id: "pantheon", when: "10:00", name: "Panthéon", tag: "free", cond: "Grátis no 1º domingo (nov–mar), sem reserva segundo guias de turismo. Fica a ~5 min a pé do alojamento — confirme no site oficial.", book: "https://www.paris-pantheon.fr/en/", bookLabel: "Site oficial" },
       { id: "orangerie", when: "Manhã", name: "Musée de l'Orangerie", tag: "free", cond: "Grátis no 1º domingo, com reserva. As Ninfeias de Monet; visita curta.", book: "https://billetterie.musee-orangerie.fr/" },
       { id: "rodin", when: "Tarde (opção A)", name: "Musée Rodin", tag: "free", cond: "Grátis no 1º domingo de outubro a março. Reserve no site.", book: "https://www.musee-rodin.fr/en" },
       { id: "picasso", when: "Tarde (opção B)", name: "Musée Picasso", tag: "free", cond: "Grátis no 1º domingo, com reserva. Fica no Marais, perto da Place des Vosges.", book: "https://billetterie.museepicassoparis.fr/" },
