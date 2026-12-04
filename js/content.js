@@ -255,17 +255,30 @@ const PLACES = [
   },
   {
     city: "par",
-    group: "📸 Torre Eiffel de vários ângulos",
+    group: "📸 Torre Eiffel — percurso a pé do vídeo (10 pontos, nesta ordem)",
     items: [
-      { name: "Trocadéro (Esplanade du Trocadéro)", area: "16ᵉ — Metrô 6/9 Trocadéro", what: "A vista mais famosa, de frente e de cima. Vazio cedo de manhã; à noite, a torre pisca nos primeiros 5 min de cada hora cheia depois que escurece.", official: null, note: "Espaço público." },
-      { name: "Pont de Bir-Hakeim", area: "15ᵉ/16ᵉ — Metrô 6 Bir-Hakeim", what: "Ponte de dois andares com colunas de ferro. Foto de casal clássica, com a torre de lado.", official: null, note: "Espaço público." },
-      { name: "Rue de l'Université", area: "7ᵉ — perto da Av. Rapp", what: "Rua estreita de prédios parisienses com a torre enorme no fim. Ângulo de cartão-postal.", official: null, note: "Rua pública: cuidado com os carros." },
-      { name: "Avenue de Camoëns", area: "16ᵉ — ao lado do Trocadéro", what: "Escadaria e um mirante tranquilo, com menos gente que o Trocadéro.", official: null, note: "Espaço público." },
-      { name: "Champ de Mars", area: "7ᵉ — RER C Champ de Mars", what: "O gramado aos pés da torre. Foto de baixo para cima.", official: null, note: "Espaço público." },
+      { name: "1. Pont de Bir-Hakeim", area: "Metrô 6 Bir-Hakeim — início", what: "Colunas de ferro com lampião e a torre entre elas. Foto andando no passeio do meio. (No vídeo está escrito \"Pont d'Iéna\", mas é a Bir-Hakeim.)", official: null, note: "Espaço público." },
+      { name: "2. Avenue de Camoëns", area: "16ᵉ — ~8 min a pé, subindo", what: "Mirante com balaustrada e lampião, prédios clássicos e a torre ao lado.", official: null, note: "Espaço público." },
+      { name: "3. Trocadéro", area: "16ᵉ — ~5 min a pé", what: "A esplanada de frente para a torre. Vazia só bem cedo.", official: null, note: "Espaço público." },
+      { name: "4. Avenue de New York", area: "16ᵉ — desça os jardins do Trocadéro", what: "Muro de pedra na beira do Sena, com árvores emoldurando a torre. Foto sentado no muro.", official: null, note: "Avenida com carros: cuidado." },
+      { name: "5. Port Debilly", area: "16ᵉ — escada até o cais", what: "O cais na beira do rio, com chorões e calçamento de pedra.", official: null, note: "Espaço público." },
+      { name: "6. Passerelle Debilly", area: "Passarela de pedestres sobre o Sena", what: "Passarela de madeira com cadeados, a torre de lado e o rio atrás.", official: null, note: "Espaço público." },
+      { name: "7. Rue de l'Université", area: "7ᵉ — perto da Av. Rapp", what: "Rua de paralelepípedo com a torre gigante no fim. A foto mais 'cartão-postal' de todas.", official: null, note: "Rua pública: fique de olho nos carros." },
+      { name: "8. Rue de Monttessuy", area: "7ᵉ — a 2 quadras", what: "Rua de prédios parisienses com a torre ao fundo, foto atravessando a faixa.", official: null, note: "Rua pública: fique de olho nos carros." },
+      { name: "9. Pont d'Iéna", area: "Aos pés da torre", what: "A ponte que leva direto à torre; ao amanhecer ou ao pôr do sol fica dourada.", official: null, note: "Espaço público." },
+      { name: "10. Rue de Buenos Aires", area: "7ᵉ — lado oeste da torre", what: "Rua curta de paralelepípedo com prédios cor de creme emoldurando a torre. Fim do percurso; RER C Champ de Mars fica perto.", official: null, note: "Rua pública." },
+    ],
+  },
+  {
+    city: "par",
+    group: "📸 Torre Eiffel — outros ângulos",
+    items: [
+      { name: "Champ de Mars", area: "7ᵉ — RER C Champ de Mars", what: "O gramado aos pés da torre, foto de baixo para cima. À noite, a torre pisca nos 5 primeiros minutos de cada hora.", official: null, note: "Espaço público." },
       { name: "Pont Alexandre III", area: "8ᵉ — Metrô Invalides", what: "A ponte mais bonita de Paris, com a torre ao fundo. Ótima ao pôr do sol.", official: null, note: "Espaço público." },
       { name: "Rooftop das Galeries Lafayette", area: "9ᵉ — Haussmann", what: "Terraço grátis com a torre e a Ópera. No Natal tem pista de patinação no telhado.", official: "https://haussmann.galerieslafayette.com/en/the-terrace-at-galeries-lafayette" },
       { name: "Arc de Triomphe (topo)", area: "8ᵉ — Étoile", what: "Vista de cima para a Champs-Élysées iluminada e para a torre. Subir é pago.", official: "https://www.paris-arc-de-triomphe.fr/en/" },
       { name: "Tour Montparnasse — 56ᵉ", area: "15ᵉ — Metrô Montparnasse", what: "O mirante mais alto, com a torre inteira na foto.", official: "https://www.tourmontparnasse56.com/en/", pending: true },
+      { name: "Rue Soufflot (Panthéon)", area: "5ᵉ — ao lado do alojamento", what: "Da escadaria do Panthéon, a torre aparece ao fundo, depois do Jardin du Luxembourg.", official: null, note: "Rua pública." },
     ],
   },
   {
@@ -321,7 +334,8 @@ const FREE_PLAN = [
   {
     city: "par", day: "Dom 06/12", title: "1º domingo do mês",
     items: [
-      { id: "pantheon", when: "10:00", name: "Panthéon", tag: "free", cond: "Grátis no 1º domingo (nov–mar), sem reserva segundo guias de turismo. Fica a ~5 min a pé do alojamento — confirme no site oficial.", book: "https://www.paris-pantheon.fr/en/", bookLabel: "Site oficial" },
+      { id: "fotostorre", when: "07:40–11:00", name: "Percurso de fotos da Torre Eiffel (10 pontos do vídeo)", tag: "free", cond: "Grátis. Sair de casa ~07:40: Metrô 10 (Cardinal Lemoine) → La Motte-Picquet–Grenelle → Metrô 6 → Bir-Hakeim. Amanhecer por volta de 08:35, com tudo vazio. Ordem dos pontos na aba de lugares." },
+      { id: "pantheon", when: "Tarde (até 17:15)", name: "Panthéon", tag: "free", cond: "Grátis no 1º domingo (nov–mar), sem reserva segundo guias de turismo. Fica a ~5 min a pé do alojamento — confirme no site oficial.", book: "https://www.paris-pantheon.fr/en/", bookLabel: "Site oficial" },
       { id: "orangerie", when: "Manhã", name: "Musée de l'Orangerie", tag: "free", cond: "Grátis no 1º domingo, com reserva. As Ninfeias de Monet; visita curta.", book: "https://billetterie.musee-orangerie.fr/" },
       { id: "rodin", when: "Tarde (opção A)", name: "Musée Rodin", tag: "free", cond: "Grátis no 1º domingo de outubro a março. Reserve no site.", book: "https://www.musee-rodin.fr/en" },
       { id: "picasso", when: "Tarde (opção B)", name: "Musée Picasso", tag: "free", cond: "Grátis no 1º domingo, com reserva. Fica no Marais, perto da Place des Vosges.", book: "https://billetterie.museepicassoparis.fr/" },
