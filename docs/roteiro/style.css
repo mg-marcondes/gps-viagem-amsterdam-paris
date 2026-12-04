@@ -1,0 +1,23 @@
+*{box-sizing:border-box;margin:0}
+body{width:1080px;background:#FAFAF7;font-family:'Work Sans','Noto Color Emoji',sans-serif;color:#171B1F}
+.card{padding:72px 64px 56px}
+.top{border-top:10px solid #A6293F;padding-top:36px;margin-bottom:40px}
+.flag{font-family:'IBM Plex Mono',monospace;font-size:24px;letter-spacing:.18em;color:#A6293F;font-weight:600}
+.kicker{font-family:'IBM Plex Mono',monospace;font-size:30px;letter-spacing:.1em;color:#5B6470;margin-top:18px}
+h1{font-family:'Fraunces',serif;font-size:76px;line-height:1.02;font-weight:700;margin-top:10px}
+.base{margin-top:22px;font-size:26px;color:#5B6470;background:#fff;border:2px solid #E6E7E0;display:inline-block;padding:10px 22px;border-radius:100px}
+.list{position:relative}
+.row{display:grid;grid-template-columns:190px 76px 1fr;gap:0 22px;padding:22px 0;position:relative}
+.row::before{content:'';position:absolute;left:228px;top:0;bottom:0;width:4px;background:#E6E7E0}
+.row:first-child::before{top:50px}.row:last-child::before{bottom:calc(100% - 50px)}
+.time{font-family:'IBM Plex Mono',monospace;font-size:30px;font-weight:600;padding-top:16px;text-align:right;color:#171B1F}
+.dot{position:relative;z-index:1}
+.dot span{display:flex;width:76px;height:76px;border-radius:50%;background:#fff;border:4px solid #A6293F;align-items:center;justify-content:center;font-size:36px}
+.photo .dot span{background:#FBEAEE}
+.body{padding-top:8px}
+.h{font-family:'Fraunces',serif;font-size:40px;font-weight:600;line-height:1.1;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.h em{font-style:normal;font-family:'IBM Plex Mono',monospace;font-size:19px;letter-spacing:.12em;background:#A6293F;color:#fff;padding:5px 12px;border-radius:8px}
+.d{font-size:28px;line-height:1.4;color:#3A424B;margin-top:8px}
+.d b{color:#171B1F;font-weight:600}
+.foot{margin-top:34px;background:#FFF4DC;border:2px solid #EFC36C;color:#7A5200;border-radius:20px;padding:24px 28px;font-size:28px;line-height:1.4}
+.sig{margin-top:30px;font-family:'IBM Plex Mono',monospace;font-size:20px;color:#8D96A0;letter-spacing:.1em;text-align:center}
